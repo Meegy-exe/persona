@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: persona_n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=${TIMEZONE}
+      - WEBHOOK_URL=${WEBHOOK_URL}
+      - N8N_CUSTOM_EXTENSIONS=${N8N_CUSTOM_EXTENSIONS}
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+volumes:
+  n8n_data: 
