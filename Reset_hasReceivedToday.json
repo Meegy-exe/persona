@@ -1,0 +1,228 @@
+{
+  "name": "Reset_hasReceivedToday",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -320,
+        -32
+      ],
+      "id": "9c9ff2df-cabb-45ab-91d5-33141dfe4d03",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "collection": "users_test",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.3,
+      "position": [
+        -128,
+        -32
+      ],
+      "id": "2f864bf5-1b61-48c5-a623-e852874c2ec1",
+      "name": "Get_All_Users",
+      "credentials": {
+        "mongoDb": {
+          "id": "",
+          "name": ""
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "de0daf7b-6938-468d-acf1-77efe303ef91",
+              "leftValue": "={{ $json.hasReceivedToday.toBoolean() }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        80,
+        -32
+      ],
+      "id": "d06c3d1d-7aad-40d9-98eb-adccd4379baa",
+      "name": "if_hasReceivedToday"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1f2a3729-36b1-4868-8887-016657019b3c",
+              "name": "_id",
+              "value": "={{ $json._id }}",
+              "type": "string"
+            },
+            {
+              "id": "9cf8cdf9-52b8-4829-a475-12d0491b5388",
+              "name": "hasReceivedToday",
+              "value": "=false",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        368,
+        -32
+      ],
+      "id": "9027447c-9de7-496e-b25f-0c9b5b341e71",
+      "name": "Get_ID_and_hasReceivedToday"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d55e2d2e-c176-4d73-aef5-6574f3371657",
+              "name": "_id",
+              "value": "={{ typeof $json._id === 'string' ? $json._id.replace(/^\"|\"$/g, '').replace(/\\\\\"/g, '') : $json._id }}",
+              "type": "string"
+            },
+            {
+              "id": "d7ba5bf4-ef10-409e-8f17-56c4edc4b11c",
+              "name": "hasReceivedToday",
+              "value": "={{ $json.hasReceivedToday }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        576,
+        -32
+      ],
+      "id": "cd3d9b15-5f3d-40a5-b623-293b491deab8",
+      "name": "Format_ID_and_hasReceivedToday"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "collection": "users_test",
+        "updateKey": "=_id",
+        "fields": "hasReceivedToday",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.3,
+      "position": [
+        784,
+        -32
+      ],
+      "id": "bed58493-9e15-4ee9-b081-accea73d3e60",
+      "name": "Update_hasReceivedToday_By_ID",
+      "credentials": {
+        "mongoDb": {
+          "id": "",
+          "name": ""
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get_All_Users",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get_All_Users": {
+      "main": [
+        [
+          {
+            "node": "if_hasReceivedToday",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if_hasReceivedToday": {
+      "main": [
+        [
+          {
+            "node": "Get_ID_and_hasReceivedToday",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get_ID_and_hasReceivedToday": {
+      "main": [
+        [
+          {
+            "node": "Format_ID_and_hasReceivedToday",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format_ID_and_hasReceivedToday": {
+      "main": [
+        [
+          {
+            "node": "Update_hasReceivedToday_By_ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "39b93e11-f315-46d3-958f-509e470d7c59",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5782b29b9095bc9dcc39125fd988211a17bb6028f810285e1f027e3460567422"
+  },
+  "nodeGroups": [],
+  "id": "VALFe3kuOlhfKXx3",
+  "tags": []
+}
