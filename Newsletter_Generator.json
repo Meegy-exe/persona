@@ -1,0 +1,736 @@
+{
+  "name": "Newsletter_Generator",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1376,
+        704
+      ],
+      "id": "4dc60e35-b2b4-44f8-9389-a8517d486579",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "collection": "users",
+        "options": {
+          "sort": "{}"
+        },
+        "query": "={\n  \"status\": \"validated\",\n  \"frequency\": \"{{ $json.currentTime }}\",\n  \"hasReceivedToday\": false,\n  \"newsletter_status\": \"activated\"\n}"
+      },
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.3,
+      "position": [
+        208,
+        688
+      ],
+      "id": "1955b704-4d64-4e09-8e69-652d7992f414",
+      "name": "Get_All_Users",
+      "credentials": {
+        "mongoDb": {
+          "id": "",
+          "name": ""
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. On récupère la date et l'heure actuelles (souvent en UTC sur les serveurs)\nconst now = new Date();\n\n// 2. On ajoute explicitement 2 heures à cet objet Date\nnow.setHours(now.getHours() + 2);\n\n// 3. On extrait et on formate sur deux chiffres (avec padStart)\nconst hours = String(now.getHours()).padStart(2, '0');\nconst minutes = String(now.getMinutes()).padStart(2, '0');\n\n// 4. On assemble le tout au format défini par ton schéma MongoDB (HH:MM)\nconst currentTime = `${hours}:${minutes}`;\n\n// 5. On transmet la variable au nœud suivant pour attaquer la base de données\nreturn {\n  json: {\n    currentTime: currentTime\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        688
+      ],
+      "id": "49adaac4-d142-404a-8e7c-f86a2a4a264a",
+      "name": "Hour_of_now"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {
+          "temperature": 0.6
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1952,
+        1008
+      ],
+      "id": "1df08b7e-34f0-48d4-aa7c-e66f20eaf776",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "",
+          "name": ""
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        848,
+        848
+      ],
+      "id": "a811a7a9-edfe-4379-8e70-902bb4387c78",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "",
+          "name": ""
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 30
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -208,
+        816
+      ],
+      "id": "ba96b51a-1ef5-4211-9e6f-7813f93070da",
+      "name": "Trigger 30 minutes"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        432,
+        688
+      ],
+      "id": "87eac8f5-f2af-467f-96c9-7069b98d82d9",
+      "name": "Limit x1 User"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "62eac69f-417a-4c85-93f8-8743c5544757",
+              "name": "interests",
+              "value": "={{ $json.interests }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        672,
+        688
+      ],
+      "id": "657f8c45-ec26-4864-b4a5-f38844c3dd79",
+      "name": "RGPD security"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Génère 5 mots-clés par centre d'intéret (synonymes et termes techniques) pour le centre d'intérêt : {{ $json.interests }} en y ajoutant le centre d'interet lui même à cette liste, pluriel et singulier, la liste peut dépasser 5 mots-clés.\nRéponds EXCLUSIVEMENT avec le format JSON minifié suivant (sans espaces, sans retours à la ligne, aucun texte additionnel) :\n{\"centres_interet\":{\"Jeux vidéos\":[\"mot1\",...,\"mot10\"]}}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=Répondre à la demande du client."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        848,
+        688
+      ],
+      "id": "5f06d01e-4edb-4130-83b9-842f85cb345e",
+      "name": "interests_Cloud"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "let rawText = $input.item.json.text;\n\n// Je peux me tromper ici, mais si l'IA oublie souvent la dernière accolade, on la force :\nif (rawText.trim().endsWith(\"]}\")) {\n    rawText += \"}\";\n}\n\n// On convertit la chaîne réparée en JSON structuré\nconst parsedData = JSON.parse(rawText);\n\n// On retourne la structure propre\nreturn { json: parsedData };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1152,
+        688
+      ],
+      "id": "c3cf0d62-e6f3-4126-a497-19d7429c7ac1",
+      "name": "Parsing_Cloud"
+    },
+    {
+      "parameters": {
+        "collection": "article",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.3,
+      "position": [
+        1152,
+        960
+      ],
+      "id": "014cc34b-91d2-47a1-8b3f-ed7da8d05053",
+      "name": "Database_Articles",
+      "credentials": {
+        "mongoDb": {
+          "id": "",
+          "name": ""
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "516a94c6-d792-4530-b9f8-8b8b5d26b3b8",
+              "leftValue": "=",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        1792,
+        704
+      ],
+      "id": "73c7ec51-0741-461c-bd30-0b13f0ccb7e6",
+      "name": "get_only_arcticle"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Le titre \"{{ $json.title }}\" traite-t-il d'au moins UN des thèmes présents dans cet objet : {{ JSON.stringify($('Parsing_articles_by_cloud_interests').first().json.centres_interet) }}?\nExclus les faux positifs polysémiques (ex: \"jeu\" en sport).\nFormat JSON strict attendu : true ou false",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=Répondre à la demande du client."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1952,
+        800
+      ],
+      "id": "62f209b5-8a1f-4f00-93e0-4e885779eab9",
+      "name": "checking_articles_by_cloud_interests"
+    },
+    {
+      "parameters": {
+        "jsCode": "//filtrer une liste d'articles en fonction de centres d'intérêt définis\nconst firstItem = $input.all()[0];\nconst centresInteretItem = firstItem.json.centres_interet;\nconst keywords = Object.values(centresInteretItem).flat();\nconst rawArticles = $input.all().slice(1);\n\nconst articlesFiltres = rawArticles.filter(item => {\n  // On récupère le titre ET le résumé pour chercher dans tout le texte\n  const title = item.json.title || \"\";\n  const resume = item.json.resume || \"\";\n  const textToSearch = `${title} ${resume}`;\n\n  if (!textToSearch.trim()) return false;\n\n  const cleanKeywords = keywords.map(kw => kw.replace(/_/g, ' '));\n  \n  return cleanKeywords.some(keyword => {\n    // Expression régulière adaptée pour les accents français à la place de \\b\n    const regex = new RegExp(`(?:^|[^a-zA-ZÀ-ÿ0-9])${keyword}(?:[^a-zA-ZÀ-ÿ0-9]|$)`, 'i');\n    return regex.test(textToSearch);\n  });\n});\n\nreturn [\n  firstItem,\n  ...articlesFiltres\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        704
+      ],
+      "id": "b3d28428-db85-4ed5-9092-5112e259fefd",
+      "name": "Parsing_articles_by_cloud_interests"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2b2d9b81-174c-41b2-b97c-aa018301df2d",
+              "name": "status",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2272,
+        800
+      ],
+      "id": "a54215f8-9763-4f4d-9acf-728a1c13e48c",
+      "name": "status_modifier"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2496,
+        720
+      ],
+      "id": "92b94d7e-446e-439a-971b-0daf97d2a206",
+      "name": "combine_by_position"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "9d5c6e06-40b7-4158-98c8-f4882ea7e4c7",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2672,
+        720
+      ],
+      "id": "2d94e250-2dcc-444d-b87c-f6d4538ff191",
+      "name": "sorting_by_status_bool"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. RÉCUPÉRATION DES ARTICLES JSON VALIDES\nconst articlesValides = $input.all();\n\n// Sécurité : si aucun article n'a passé les filtres, on arrête proprement\nif (articlesValides.length === 0) {\n  return [{ json: { nombreArticles: 0, htmlBody: null } }];\n}\n\n// 2. GÉNÉRATION DU CONTENU DES ARTICLES EN HTML\nconst articlesHTML = articlesValides.map(article => {\n  const data = article.json;\n  return `\n    <div style=\"margin-bottom: 30px; padding: 20px; background-color: #f8f9fa; border-radius: 8px; border-left: 4px solid #0056b3;\">\n      <h2 style=\"margin-top: 0; margin-bottom: 10px; font-size: 18px;\">\n        <a href=\"${data.link}\" style=\"color: #212529; text-decoration: none;\">${data.title}</a>\n      </h2>\n      <span style=\"display: inline-block; margin-bottom: 10px; font-size: 12px; color: #ffffff; background-color: #6c757d; padding: 3px 8px; border-radius: 4px; text-transform: uppercase;\">\n        Source : ${data.media}\n      </span>\n      <p style=\"color: #495057; font-size: 14px; line-height: 1.5; margin-bottom: 15px;\">\n        ${data.resume}\n      </p>\n      <a href=\"${data.link}\" style=\"color: #0056b3; font-size: 14px; text-decoration: none; font-weight: bold;\">\n        Lire l'article complet →\n      </a>\n    </div>\n  `;\n}).join('');\n\n// 3. LE TEMPLATE GLOBAL DE L'E-MAIL\nconst emailFinal = `\n  <!DOCTYPE html>\n  <html>\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>Votre Newsletter Persona</title>\n  </head>\n  <body style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #e9ecef; margin: 0; padding: 20px;\">\n    \n    <div style=\"max-width: 600px; margin: 0 auto; background-color: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);\">\n      \n      <div style=\"text-align: center; border-bottom: 2px solid #f8f9fa; padding-bottom: 20px; margin-bottom: 30px;\">\n        <h1 style=\"color: #0056b3; margin: 0; font-size: 24px;\">Persona</h1>\n        <p style=\"color: #6c757d; font-size: 14px; margin-top: 5px;\">L'actualité triée pour vous.</p>\n      </div>\n\n      ${articlesHTML}\n\n      <div style=\"margin-top: 40px; padding-top: 20px; border-top: 1px solid #f8f9fa; text-align: center;\">\n        <p style=\"color: #adb5bd; font-size: 12px; margin: 0;\">\n          Vous recevez cet e-mail car vous êtes abonné à la newsletter Persona.\n        </p>\n        <p style=\"margin-top: 10px;\">\n          <a href=\"METTRE_LE_LIEN_ICI\" style=\"color: #adb5bd; font-size: 12px; text-decoration: underline;\">Se désabonner</a>\n        </p>\n      </div>\n\n    </div>\n  </body>\n  </html>\n`;\n\n// 4. ON RETOURNE LE RÉSULTAT UNIQUE POUR GMAIL\nreturn [{\n  json: {\n    email: $('Get_All_Users').first().json.email,\n    _id: $('Get_All_Users').first().json._id,\n    nombreArticles: articlesValides.length,\n    htmlBody: emailFinal\n    \n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2960,
+        704
+      ],
+      "id": "20083b41-ddd2-46d1-a88c-98b2a012b42e",
+      "name": "HTML (remplaçable)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e84c8a52-1766-43cc-b7e0-93b5c573a90c",
+              "leftValue": "={{ $json.nombreArticles }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": false
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3168,
+        704
+      ],
+      "id": "64b1304a-3abd-4317-9206-b6139052e7a9",
+      "name": "Condition_Article_Number"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "Newsletter Express",
+        "message": "={{ $json.htmlBody }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3424,
+        704
+      ],
+      "id": "6644013c-2f95-4ad9-b81a-cf97d66fe1e4",
+      "name": "Send the Mail",
+      "webhookId": "b79f282b-79a6-43da-b5f0-c58dd041a0c8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": ""
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a8cc11e2-e6cf-4008-8457-9f542ed7d586",
+              "name": "_id",
+              "value": "={{ $('Condition_Article_Number').item.json._id }}",
+              "type": "string"
+            },
+            {
+              "id": "bbbd52f0-a7f1-4210-b9da-f7de0d7d9534",
+              "name": "hasReceivedToday",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "include": "except",
+        "excludeFields": "id, threadId, labelIds",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3616,
+        704
+      ],
+      "id": "8ce328e9-65af-4a61-9cb6-8cb22d5e1c08",
+      "name": "hasReceivedToday_Status"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "collection": "users",
+        "updateKey": "_id",
+        "fields": "=hasReceivedToday",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.mongoDb",
+      "typeVersion": 1.3,
+      "position": [
+        3856,
+        704
+      ],
+      "id": "adcb786a-c2a5-419b-8eab-48aa602be7b5",
+      "name": "Update_hasReceivedToday_Status",
+      "credentials": {
+        "mongoDb": {
+          "id": "",
+          "name": ""
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Parsing_articles_by_cloud_interests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get_All_Users": {
+      "main": [
+        [
+          {
+            "node": "Limit x1 User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hour_of_now": {
+      "main": [
+        [
+          {
+            "node": "Get_All_Users",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "checking_articles_by_cloud_interests",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "interests_Cloud",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trigger 30 minutes": {
+      "main": [
+        [
+          {
+            "node": "Hour_of_now",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Database_Articles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit x1 User": {
+      "main": [
+        [
+          {
+            "node": "RGPD security",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RGPD security": {
+      "main": [
+        [
+          {
+            "node": "interests_Cloud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "interests_Cloud": {
+      "main": [
+        [
+          {
+            "node": "Parsing_Cloud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parsing_Cloud": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Database_Articles": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "get_only_arcticle": {
+      "main": [
+        [
+          {
+            "node": "combine_by_position",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "checking_articles_by_cloud_interests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "checking_articles_by_cloud_interests": {
+      "main": [
+        [
+          {
+            "node": "status_modifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parsing_articles_by_cloud_interests": {
+      "main": [
+        [
+          {
+            "node": "get_only_arcticle",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "status_modifier": {
+      "main": [
+        [
+          {
+            "node": "combine_by_position",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "combine_by_position": {
+      "main": [
+        [
+          {
+            "node": "sorting_by_status_bool",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "sorting_by_status_bool": {
+      "main": [
+        [
+          {
+            "node": "HTML (remplaçable)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML (remplaçable)": {
+      "main": [
+        [
+          {
+            "node": "Condition_Article_Number",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Condition_Article_Number": {
+      "main": [
+        [
+          {
+            "node": "Send the Mail",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Send the Mail": {
+      "main": [
+        [
+          {
+            "node": "hasReceivedToday_Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "hasReceivedToday_Status": {
+      "main": [
+        [
+          {
+            "node": "Update_hasReceivedToday_Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update_hasReceivedToday_Status": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "any"
+  },
+  "versionId": "4980de93-5679-404b-8f6f-ae3785dfc302",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5782b29b9095bc9dcc39125fd988211a17bb6028f810285e1f027e3460567422"
+  },
+  "nodeGroups": [],
+  "id": "QcDtSOv6KAu50P1L",
+  "tags": []
+}
