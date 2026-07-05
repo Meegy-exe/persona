@@ -49,6 +49,26 @@ Le workflow **Get_Actuality** est un pipeline de collecte de données automatis�
 Le workflow **Reset_hasReceivedToday** est un processus de maintenance automatisé basé sur [n8n](https://n8n.io). Il agit comme un gestionnaire de base de données en arrière-plan capable d'identifier les utilisateurs ayant reçu leur newsletter et de réinitialiser leur statut d'expédition quotidien, tout en garantissant que la file d'attente de distribution est prête pour le cycle du lendemain.
 
 
+## Schéma de la Base de Données (MongoDB)
+
+Afin de garantir la cohérence des informations et d'éviter les erreurs lors de l'exécution des workflows, la collection `users` (ou `users_test`) repose sur un schéma de validation strict côté base de données (BSON Schema). Il permet de sécuriser le format des emails, de contrôler les heures d'envoi et de normaliser les statuts des utilisateurs.
+
+Voici la structure des documents attendue pour chaque profil utilisateur :
+
+| Champ | Type BSON | Statut | Description & Règles de validation |
+| :--- | :--- | :--- | :--- |
+| **`email`** | `string` | **Requis** | Adresse e-mail de l'utilisateur. Validée strictement par une expression régulière (Regex). |
+| **`frequency`** | `string` | **Requis** | Heure d'envoi souhaitée de la newsletter. Doit respecter le format strict `HH:MM` (ex: 08:30). |
+| **`status`** | `enum` | **Requis** | État du compte utilisateur. Limité aux valeurs : `pending`, `validated`, ou `blocked`. |
+| **`newsletter_status`** | `enum` | **Requis** | État de l'abonnement. Limité aux valeurs : `activated` ou `disabled`. |
+| **`hasReceivedToday`** | `bool` | **Requis** | File d'attente : géré automatiquement par n8n pour éviter les doublons d'envoi (`true` après envoi, `false` à minuit). |
+| **`interests`** | `array` | Optionnel | Tableau contenant la liste des centres d'intérêt de l'utilisateur (peut être vide). |
+| **`lastSentAt`** | `date` | Optionnel | Date et heure exactes du dernier envoi réussi (utile pour le débogage technique). |
+| **`timestamp`** | `date` | Optionnel | Date de création du profil (générée automatiquement lors de l'insertion). |
+
+> **Note technique :** Ce schéma de validation empêchera toute insertion ou mise à jour (via n8n ou manuellement) si les données ne respectent pas exactement ces critères de format ou de type.
+
+
 ## Architecture Technique
 Le workflow repose sur une architecture modulaire composée de quatre piliers :
 
