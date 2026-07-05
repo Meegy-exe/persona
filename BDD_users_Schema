@@ -1,0 +1,58 @@
+{
+  $jsonSchema: {
+    bsonType: 'object',
+    required: [
+      'email',
+      'frequency',
+      'status',
+      'hasReceivedToday',
+      'newsletter_status'
+    ],
+    properties: {
+      email: {
+        bsonType: 'string',
+        pattern: '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$',
+        description: 'Requis : doit être une chaîne au format email valide'
+      },
+      interests: {
+        bsonType: 'array',
+        items: {
+          bsonType: 'string'
+        },
+        description: 'Optionnel : tableau de chaînes (peut être vide ou absent)'
+      },
+      frequency: {
+        bsonType: 'string',
+        pattern: '^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$',
+        description: 'Requis : heure au format HH:MM'
+      },
+      status: {
+        'enum': [
+          'pending',
+          'validated',
+          'blocked'
+        ],
+        description: 'Requis : état du compte (pending, validated ou blocked)'
+      },
+      newsletter_status: {
+        'enum': [
+          'activated',
+          'disabled'
+        ],
+        description: 'Requis : état de l\'abonnement à la newsletter'
+      },
+      hasReceivedToday: {
+        bsonType: 'bool',
+        description: 'Requis : flag quotidien géré par n8n (false à 00h00, true après envoi)'
+      },
+      lastSentAt: {
+        bsonType: 'date',
+        description: 'Optionnel : Date exacte du dernier envoi réussi (utile pour le debug si le cron rate)'
+      },
+      timestamp: {
+        bsonType: 'date',
+        description: 'Date de création (générée lors de l\'insertion)'
+      }
+    }
+  }
+}
