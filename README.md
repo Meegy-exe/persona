@@ -28,9 +28,26 @@ Afin de garantir la sécurité du système et de protéger nos données, les ide
     `mongodb+srv://examinateur_n8n:LE_MOT_DE_PASSE_FOURNI@votre-cluster.mongodb.net/persona?retryWrites=true&w=majority`
 * **Modèle IA (Groq) :** * Créez un nouveau credential de type *Groq API*.
   * Renseignez votre clé API personnelle pour activer les fonctionnalités de l'agent.
+* **Envoi d'e-mails (Gmail OAuth2) :** 
+  * Créez un nouveau credential de type *Gmail OAuth2 API*.
+  * Vous aurez besoin d'un projet sur la [Console Google Cloud](https://console.cloud.google.com/) avec l'API Gmail activée.
+  * Générez des identifiants OAuth 2.0 (*Client ID* et *Client Secret*) en veillant à ajouter l'URL de redirection de votre instance n8n dans la liste des origines autorisées sur Google Cloud.
+  * Dans n8n, renseignez le *Client ID* et le *Client Secret*, puis cliquez sur le bouton d'authentification (Sign in with Google) pour autoriser l'accès et générer le token.
+
+> ⚠️ **Note de déploiement :** Une fois que tous ces *Credentials* sont créés, retournez sur votre workflow `Newsletter_Generator`, double-cliquez sur chaque nœud nécessitant une connexion (MongoDB, Groq, Gmail) et sélectionnez la bonne clé dans la liste déroulante. Vous pouvez alors passer le workflow en statut **Active**.
 
 ## Workflow Persona
 Le workflow **Persona** est un système d'automatisation intelligente basé sur [n8n](https://n8n.io) et l'intelligence artificielle. Il agit comme un pare-feu conversationnel capable de gérer l'inscription, l'authentification et la gestion de compte utilisateur, tout en garantissant la sécurité des interactions.
+
+## Workflow Newsletter_Generator
+Le workflow **Newsletter_Generator** est un système de curation automatisée basé sur [n8n](https://n8n.io) et l'intelligence artificielle. Il agit comme un éditeur de contenu personnalisé capable de filtrer sémantiquement des articles, de générer une newsletter HTML dynamique et de l'expédier, tout en garantissant la pertinence des thématiques ciblées. L'agrégateur fonctionne.
+
+## Workflow Get_Actuality
+Le workflow **Get_Actuality** est un pipeline de collecte de données automatisé basé sur [n8n](https://n8n.io). Il agit comme un agrégateur d'actualités en temps réel capable d'extraire, de normaliser et de stocker temporairement les flux RSS de divers médias, tout en garantissant la fraîcheur constante des informations grâce à un cycle continu de nettoyage de la base de données.
+
+## Workflow Reset_hasReceivedToday
+Le workflow **Reset_hasReceivedToday** est un processus de maintenance automatisé basé sur [n8n](https://n8n.io). Il agit comme un gestionnaire de base de données en arrière-plan capable d'identifier les utilisateurs ayant reçu leur newsletter et de réinitialiser leur statut d'expédition quotidien, tout en garantissant que la file d'attente de distribution est prête pour le cycle du lendemain.
+
 
 ## Architecture Technique
 Le workflow repose sur une architecture modulaire composée de quatre piliers :
