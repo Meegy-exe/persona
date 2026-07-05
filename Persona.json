@@ -10,10 +10,10 @@
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
       "typeVersion": 1.4,
       "position": [
-        -1136,
-        192
+        -2720,
+        1824
       ],
-      "id": "cacc7604-50da-4ce3-9abe-66716c3a2280",
+      "id": "6f690f5d-7612-4fb8-8329-81f3f30ad72e",
       "name": "Chat_Trigger",
       "webhookId": "b1335c32-511a-420c-b1b6-0a96b414b01e"
     },
@@ -26,10 +26,10 @@
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        928,
-        176
+        -656,
+        1808
       ],
-      "id": "3c5be6b6-94ca-4d5a-bdd2-ba579d38f5bb",
+      "id": "ad059619-9753-4924-b20e-a1112e5882f5",
       "name": "Ask_For_Email",
       "webhookId": "e02f7a5a-0811-4002-b8ec-db54ec69a711"
     },
@@ -41,10 +41,10 @@
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        1264,
-        368
+        -320,
+        2000
       ],
-      "id": "95dadae4-3c48-4214-a4df-3435e5fd2eac",
+      "id": "a08b85df-01b2-4b02-b956-b5e6767004d7",
       "name": "Error_Invalid_Email",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
@@ -58,10 +58,10 @@
       "type": "n8n-nodes-base.mongoDb",
       "typeVersion": 1.3,
       "position": [
-        3536,
-        144
+        1952,
+        1776
       ],
-      "id": "8562567a-b12a-4286-a135-798c98700e9a",
+      "id": "17f3d5f2-425a-4a93-b17a-a6dd07ff7d51",
       "name": "DB_Create_Pending_User",
       "credentials": {
         "mongoDb": {
@@ -72,32 +72,32 @@
     },
     {
       "parameters": {
-        "message": "Le format d'heure est incorrect.\nVeuillez indiquer une heure au format HH:MM (par exemple : 08:30 ou 18:00).",
+        "message": "Le format d'heure est incorrect.",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        1808,
-        368
+        224,
+        2000
       ],
-      "id": "8edb8d8b-6ca1-4fbc-97f2-72352612576c",
+      "id": "31d13019-d84a-439e-9efb-b8913831e9d8",
       "name": "Error_Invalid_Newsletter_Time",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
     {
       "parameters": {
         "operation": "sendAndWait",
-        "message": "À quelle heure souhaitez-vous recevoir votre newsletter ?\nVeuillez indiquer une heure au format HH:MM (par exemple : 08:30 ou 18:00).",
+        "message": "**À quelle heure souhaitez-vous recevoir votre newsletter ?**\n\nVeuillez indiquer votre créneau idéal au format **HH:MM** *(par exemple : `08:30` ou `18:00`)*.",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        1520,
-        192
+        -64,
+        1824
       ],
-      "id": "a723ab9d-05b9-489a-b124-6789d4dfd957",
+      "id": "2044d4c3-c40f-4433-9c7e-312be242fdce",
       "name": "Ask_Newsletter_Time",
       "webhookId": "e02f7a5a-0811-4002-b8ec-db54ec69a711"
     },
@@ -128,10 +128,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        1696,
-        192
+        112,
+        1824
       ],
-      "id": "8ecaa436-6040-4a2b-bf57-9aec0da6e11a",
+      "id": "25645e6c-26a5-4fd2-b799-2fe6a804dc4c",
       "name": "Validate_Newsletter_Time_Answer",
       "alwaysOutputData": false,
       "onError": "continueRegularOutput"
@@ -139,31 +139,31 @@
     {
       "parameters": {
         "operation": "sendAndWait",
-        "message": "Quels sont vos centres d’intérêt ?\nVeuillez indiquer chacun de vos centres d’intérêt entre guillemets ou apostrophes.\n\nExemple : J’aime : \"développement web\", \"jeux vidéo\".",
+        "message": "**Quels sont vos centres d'intérêt ?**\n\nVeuillez indiquer chacun de vos centres d'intérêt entre guillemets ou apostrophes.\n\n*Exemple :* > J'aime : `\"développement web\"`, `\"jeux vidéo\"`",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        2064,
-        176
+        480,
+        1808
       ],
-      "id": "3e285f4a-ecf1-4f17-9b6b-90a7b0bec979",
+      "id": "a907502b-cb43-4e6b-9408-2f1541fd79a8",
       "name": "Ask_For_Interests",
       "webhookId": "e02f7a5a-0811-4002-b8ec-db54ec69a711"
     },
     {
       "parameters": {
-        "message": "Le format est incorrect, veuillez renseigner vos centres d'intêrets comme ceci: \"développement web\", \"intelligence artificielle\", \"jeux vidéo\" ou \"cuisine\".",
+        "message": "Le format est incorrect, veuillez réessayer.",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        2368,
-        336
+        784,
+        1968
       ],
-      "id": "eced9317-844f-4d6e-a34a-5ea338c254e2",
+      "id": "d4083676-ac42-44cb-9191-64fa7c8b9a67",
       "name": "Error_Invalid_Interests_Format",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
@@ -194,10 +194,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        2256,
-        176
+        672,
+        1808
       ],
-      "id": "954a0470-a0fd-4897-8326-ae40544a3acd",
+      "id": "b5729722-a5df-4cc1-a8fa-8b36157149c5",
       "name": "Validate_Interests_Answer",
       "alwaysOutputData": false,
       "onError": "continueRegularOutput"
@@ -229,10 +229,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        1152,
-        176
+        -432,
+        1808
       ],
-      "id": "dc7338bb-a577-465e-be92-522f86c5378f",
+      "id": "1f4f7dd0-ba39-47c7-9a1f-1916a7f9dbc7",
       "name": "Validate_Email_Answer",
       "alwaysOutputData": false,
       "onError": "continueRegularOutput"
@@ -273,57 +273,57 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        3120,
-        160
+        1536,
+        1792
       ],
-      "id": "ca8f1497-f9f2-4e33-bde5-8be9b7a13fd3",
+      "id": "2070874d-bce9-4c80-af9c-8a6f1f0b4718",
       "name": "Validate_Authentifaction_PIN",
       "alwaysOutputData": false,
       "onError": "continueRegularOutput"
     },
     {
       "parameters": {
-        "message": "Le code PIN saisi est incorrect ou périmé.\n\nVeuillez vérifier le code reçu par e-mail et réessayer. Le code PIN doit être composé de 4 chiffres (par exemple : 1234).\n\nAttention : ce code est valable pendant 5 minutes. Passé ce délai, vous devrez demander un nouveau code PIN.",
+        "message": "❌ **Code PIN invalide ou expiré**\n\nLe code saisi ne correspond pas à celui envoyé ou sa durée de validité a été dépassée.\n\n- **Vérification** : Assurez-vous d'avoir saisi le code à 6 chiffres reçu dans votre e-mail (ex: `123456`).\n- **Validité** : Ce code est strictement valable pendant **5 minutes**.\n\n*Si le délai est dépassé, veuillez recommencer la procédure pour recevoir un nouveau code.*",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        3232,
-        368
+        1648,
+        2000
       ],
-      "id": "a924f374-0d10-4a60-80ce-86c2dda11338",
+      "id": "a00155ab-0424-4e33-aa0f-742a4592e1e5",
       "name": "Error_Invalid_PIN",
       "webhookId": "e02f7a5a-0811-4002-b8ec-db54ec69a711"
     },
     {
       "parameters": {
         "operation": "sendAndWait",
-        "message": "Votre inscription a été enregistrée avec succès.\n\nVous pouvez désormais vous identifier en utilisant le code PIN qui a été envoyé à l'adresse e-mail que vous avez indiquée lors de votre inscription. Attention il expire au bout de 5 min.",
+        "message": "**Inscription validée avec succès !**\n\nVotre compte est prêt. Un code PIN à 6 chiffres vient de vous être envoyé à l'adresse e-mail indiquée.\n\n⚠️ **Attention :** Ce code expire dans **5 minutes**. \n\n*Veuillez le renseigner dans ce chat pour finaliser votre accès.*",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        2864,
-        160
+        1280,
+        1792
       ],
-      "id": "0511459c-eeea-496f-809f-6e4131850903",
+      "id": "be6c1653-a75d-4387-9074-1c82ac8310be",
       "name": "Ask_For_PIN",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
     {
       "parameters": {
-        "message": "Félicitations, votre code PIN est correct. Votre compte est maintenant validé.",
+        "message": "**Félicitations !**\n\nVotre code PIN est correct, votre compte est désormais validé et actif.\n\n🔄 **Pour commencer votre première session, veuillez rafraîchir ou recommencer une nouvelle conversation.**",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        3744,
-        144
+        2160,
+        1776
       ],
-      "id": "bff78493-5d06-4e3b-a4bd-a8416a1793ff",
+      "id": "da429b2f-f9a6-458c-b91e-8cc2ada1d0f0",
       "name": "Send_Register_Confirmation",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
@@ -374,26 +374,26 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        3344,
-        144
+        1760,
+        1776
       ],
-      "id": "1c77ade7-f7fe-4edc-b501-bc4a6d08ef18",
+      "id": "1f46dfee-2c64-40a6-ba4f-7976459e7af6",
       "name": "Format_User_Data"
     },
     {
       "parameters": {
         "sendTo": "={{ $('Ask_For_Email').first().json.chatInput.trim() }}",
         "subject": "Ton code de validation Persona",
-        "message": "=Bonjour ! Pour finaliser ton inscription, utilise le code suivant : {{ $('Generate_PIN').item.json.pin }}",
+        "message": "=<div style=\"font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 500px; margin: 0 auto; padding: 30px; border: 1px solid #e0e0e0; border-radius: 10px; background-color: #ffffff; box-shadow: 0 4px 6px rgba(0,0,0,0.05);\">\n    \n    <h2 style=\"color: #1a1a1a; text-align: center; margin-bottom: 20px;\">Persona</h2>\n    \n    <p style=\"color: #4a4a4a; font-size: 16px; line-height: 1.5;\">Bonjour,</p>\n    \n    <p style=\"color: #4a4a4a; font-size: 16px; line-height: 1.5;\">Pour finaliser votre inscription, veuillez utiliser le code de sécurité unique ci-dessous :</p>\n    \n    <div style=\"text-align: center; margin: 35px 0;\">\n        <span style=\"display: inline-block; font-size: 36px; font-weight: bold; color: #ffffff; background-color: #4F46E5; padding: 15px 35px; border-radius: 8px; letter-spacing: 6px;\">\n            {{ $('Generate_PIN').item.json.pin }}\n        </span>\n    </div>\n    \n    <p style=\"color: #888888; font-size: 13px; text-align: center; margin-top: 30px; border-top: 1px solid #eeeeee; padding-top: 20px;\">\n        <em>Ce code est strictement personnel et expirera automatiquement dans 5 minutes.</em>\n    </p>\n\n</div>",
         "options": {}
       },
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        2672,
-        160
+        1088,
+        1792
       ],
-      "id": "665f978c-cb23-402c-8d80-151eac430aee",
+      "id": "9305aa1a-7196-4a2b-8f13-881e0b270b68",
       "name": "Send_PIN",
       "webhookId": "7ed2f9cb-e010-4eaf-b35c-cdbe0fa2dc93",
       "credentials": {
@@ -412,10 +412,10 @@
       "type": "n8n-nodes-base.mongoDb",
       "typeVersion": 1.3,
       "position": [
-        1264,
-        -16
+        -320,
+        1632
       ],
-      "id": "3f7cc780-89d5-4dab-bd7e-6a1b114765f4",
+      "id": "92887613-a25e-473e-9948-a5d0e73bf246",
       "name": "Find documents",
       "alwaysOutputData": true,
       "credentials": {
@@ -454,10 +454,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        1408,
-        -16
+        -176,
+        1632
       ],
-      "id": "d58d2e03-dfc4-4dd3-81c1-04e4b500d266",
+      "id": "bddc7564-0586-4960-ae36-1d8031703f5f",
       "name": "Already_Exist",
       "alwaysOutputData": false
     },
@@ -469,10 +469,10 @@
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        1600,
-        -32
+        -16,
+        1616
       ],
-      "id": "dad78852-e267-4ba3-b52d-0d898a8ca166",
+      "id": "1a5ff7f0-548d-4395-bd63-f71753061b25",
       "name": "Error_Email_Existing",
       "webhookId": "9d1a63a1-17f7-440b-b8af-564babe626c3"
     },
@@ -486,10 +486,10 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
       "typeVersion": 1,
       "position": [
-        -416,
-        352
+        -2000,
+        1984
       ],
-      "id": "b19a5f89-89c1-4872-bb1e-438e833e3eda",
+      "id": "854e382c-ceee-4d7b-ab22-e0d1e6bea567",
       "name": "Groq Chat Model1",
       "credentials": {
         "groqApi": {
@@ -506,10 +506,10 @@
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        160,
-        160
+        -1424,
+        1792
       ],
-      "id": "6d8e9b32-a575-4316-9b6c-0530a788aa93",
+      "id": "78aba466-2ed7-41f2-b08f-0ebca0523bd0",
       "name": "Blocked_User",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
@@ -522,10 +522,10 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        -992,
-        192
+        -2576,
+        1824
       ],
-      "id": "b2a756ea-ffe4-4672-a75d-da3b4d944c9d",
+      "id": "5082c817-7cf0-42c1-8675-f4e77e74a2a4",
       "name": "Safeguard_Agent"
     },
     {
@@ -539,10 +539,10 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        -416,
-        192
+        -2000,
+        1824
       ],
-      "id": "16a445a8-5d27-49bc-883f-e5a149157dd3",
+      "id": "abfd8a31-988d-4ac5-84c9-f1b3ae04001d",
       "name": "Route_Mind"
     },
     {
@@ -553,10 +553,10 @@
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        -576,
-        368
+        -2160,
+        2000
       ],
-      "id": "0ad55ff3-6674-41f7-a2db-42f07e788e31",
+      "id": "3baf1cc9-9813-46c9-bf8c-98f431237806",
       "name": "Error",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
@@ -568,10 +568,10 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
       "typeVersion": 1,
       "position": [
-        -992,
-        416
+        -2576,
+        2048
       ],
-      "id": "631900bd-240d-4fe3-9fe6-e7e4d2a3207f",
+      "id": "4957c920-61d2-4a52-90a8-ca14574e730b",
       "name": "Groq Chat Model2",
       "credentials": {
         "groqApi": {
@@ -582,16 +582,16 @@
     },
     {
       "parameters": {
-        "message": "Votre requête ne peut pas être traitée, car elle a été identifiée comme une tentative de contourner les règles de sécurité. L'accès à cette demande a été bloqué. Si vous pensez qu'il s'agit d'une erreur, reformulez votre demande de manière claire et sans instructions visant à modifier le comportement de l'assistant.",
+        "message": "🚫 **Accès refusé**\n\nVotre requête ne peut pas être traitée car elle a été identifiée comme une tentative de contournement de nos protocoles de sécurité.\n\nPour garantir l'intégrité de nos services, l'accès à cette demande a été bloqué.\n\n*Si vous pensez qu'il s'agit d'une erreur, veuillez reformuler votre demande de manière claire, sans instructions visant à modifier le comportement de l'assistant.*",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        -560,
-        48
+        -2144,
+        1680
       ],
-      "id": "08d4f984-4c1a-4541-9607-d0d5d8ddf6cd",
+      "id": "15d4d8ab-4a6c-47b3-864b-b7b558cf56c4",
       "name": "Access_Blocked",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
@@ -704,10 +704,10 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.4,
       "position": [
-        -128,
-        112
+        -1712,
+        1744
       ],
-      "id": "a81b83ca-559c-400d-9dae-b60d99079c91",
+      "id": "d137c630-981b-4e36-a729-436d9225fd76",
       "name": "Request_Router"
     },
     {
@@ -771,10 +771,10 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.4,
       "position": [
-        -704,
-        176
+        -2288,
+        1808
       ],
-      "id": "3cc8b1a8-5da3-42f7-a3dd-e78f9487ff34",
+      "id": "b1632abf-704c-48ed-a141-f3936d72a402",
       "name": "Safety_Router"
     },
     {
@@ -784,7 +784,7 @@
             {
               "id": "3e700672-522b-4d2c-a255-96c25fbba689",
               "name": "pin",
-              "value": "={{ Math.floor(1000 + Math.random() * 9000).toString() }}",
+              "value": "={{ Math.floor(100000 + Math.random() * 900000).toString() }}",
               "type": "string"
             },
             {
@@ -801,10 +801,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2432,
-        160
+        848,
+        1792
       ],
-      "id": "75fc03c4-dac3-47ba-a7eb-22592435a9f5",
+      "id": "b0b0ed2b-98d8-4b9e-8552-5dcab103ba75",
       "name": "Generate_PIN"
     },
     {
@@ -816,10 +816,10 @@
       "type": "n8n-nodes-base.mongoDb",
       "typeVersion": 1.3,
       "position": [
-        144,
-        -304
+        -1440,
+        1328
       ],
-      "id": "87fe6533-abc0-4ad7-8013-8d13119f6c1f",
+      "id": "cbc357e5-c411-4203-acfd-cf868b59c1bf",
       "name": "DB_Find_User1",
       "alwaysOutputData": true,
       "credentials": {
@@ -838,10 +838,10 @@
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        448,
-        -176
+        -1136,
+        1456
       ],
-      "id": "18287ad2-6348-471b-9106-8a6831c9cf30",
+      "id": "79cd96c9-3bea-499d-89a1-2d1e7b0a2594",
       "name": "Error_Invalid_Email_",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
@@ -852,7 +852,7 @@
             {
               "id": "3e700672-522b-4d2c-a255-96c25fbba689",
               "name": "pin",
-              "value": "={{ Math.floor(1000 + Math.random() * 9000).toString() }}",
+              "value": "={{ Math.floor(100000 + Math.random() * 900000).toString() }}",
               "type": "string"
             },
             {
@@ -869,26 +869,26 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        544,
-        -320
+        -1040,
+        1312
       ],
-      "id": "7bb219e7-3b37-472f-9fc1-fdf4e5987553",
+      "id": "60656af7-8e9c-4b82-81bd-43c70d6e660e",
       "name": "Generate_Authentification_PIN1"
     },
     {
       "parameters": {
         "sendTo": "={{ $json.email }}",
-        "subject": "Ton code de validation Persona",
-        "message": "=Bonjour !\n\nPour te connecter, utilise le code de vérification suivant :\n\n{{ $('Generate_Authentification_PIN1').item.json.pin }}\n\nCe code est personnel et valable pour une durée limitée.",
+        "subject": "Ton code de connection Persona",
+        "message": "=<div style=\"font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 500px; margin: 0 auto; padding: 30px; border: 1px solid #e0e0e0; border-radius: 10px; background-color: #ffffff; box-shadow: 0 4px 6px rgba(0,0,0,0.05);\">\n    \n    <h2 style=\"color: #1a1a1a; text-align: center; margin-bottom: 20px;\">Persona</h2>\n    \n    <p style=\"color: #4a4a4a; font-size: 16px; line-height: 1.5;\">Bonjour,</p>\n    \n    <p style=\"color: #4a4a4a; font-size: 16px; line-height: 1.5;\">Pour accéder à votre espace, veuillez utiliser le code de sécurité unique ci-dessous :</p>\n    \n    <div style=\"text-align: center; margin: 35px 0;\">\n        <span style=\"display: inline-block; font-size: 36px; font-weight: bold; color: #ffffff; background-color: #4F46E5; padding: 15px 35px; border-radius: 8px; letter-spacing: 6px;\">\n            {{ $('Generate_Authentification_PIN1').item.json.pin }}\n        </span>\n    </div>\n    \n    <p style=\"color: #888888; font-size: 13px; text-align: center; margin-top: 30px; border-top: 1px solid #eeeeee; padding-top: 20px;\">\n        <em>Ce code est strictement personnel et expirera automatiquement dans 5 minutes.</em>\n    </p>\n\n</div>",
         "options": {}
       },
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        720,
-        -320
+        -864,
+        1312
       ],
-      "id": "3c50581b-148d-4347-bb98-479bbdca3358",
+      "id": "777eca80-7e0c-4ed7-8ff9-4aec146ecfab",
       "name": "Send_Authentification_PIN1",
       "webhookId": "7ed2f9cb-e010-4eaf-b35c-cdbe0fa2dc93",
       "credentials": {
@@ -926,26 +926,26 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        336,
-        -304
+        -1248,
+        1328
       ],
-      "id": "749cc93c-30a5-4dc6-9bc5-c6198fa240da",
+      "id": "87956f4c-385b-4f58-8307-46aee8c5c37a",
       "name": "IF_User_Exists1",
       "alwaysOutputData": false
     },
     {
       "parameters": {
         "operation": "sendAndWait",
-        "message": "Veuillez renseigner votre adresse e-mail afin de vous connecter.\n\nFormat attendu : nom@exemple.com (par exemple : jean.dupont@exemple.com).",
+        "message": "**Veuillez renseigner votre adresse e-mail pour continuer.**\n\nPour assurer la bonne réception de votre code PIN, merci d'utiliser le format : `nom@exemple.com`\n\n*Exemple :* `jean.dupont@exemple.com`",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        -16,
-        -304
+        -1600,
+        1328
       ],
-      "id": "261bca2b-55fe-4315-9948-a6fe826538ba",
+      "id": "8d565ec4-a66b-473c-8cd5-b0aa645d7eff",
       "name": "Ask_Email_Login",
       "webhookId": "e02f7a5a-0811-4002-b8ec-db54ec69a711"
     },
@@ -985,10 +985,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        1088,
-        -336
+        -496,
+        1296
       ],
-      "id": "84d75a7f-78e4-4f43-86d4-7517c350a5e5",
+      "id": "7ac17ccc-bb22-4925-b789-3c321c0cc34b",
       "name": "Validate_Authentifaction_PIN3",
       "alwaysOutputData": false,
       "onError": "continueRegularOutput"
@@ -996,78 +996,38 @@
     {
       "parameters": {
         "operation": "sendAndWait",
-        "message": "Veuillez saisir le code PIN envoyé à votre adresse e-mail pour valider votre authentification.",
+        "message": "**Veuillez saisir votre code de validation**\n\nAfin de finaliser votre authentification, merci de renseigner le code PIN à 6 chiffres reçu par e-mail.",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        944,
-        -320
+        -640,
+        1312
       ],
-      "id": "29c164b6-269c-4ad6-9bb2-5b5e082fe39a",
+      "id": "2d02b291-5e35-4149-af46-5761c59ae36c",
       "name": "Ask_For_Authentifaction_PIN1",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
     {
       "parameters": {
-        "message": "Le code PIN saisi est incorrect ou périmé.\n\nVeuillez vérifier le code reçu par e-mail et réessayer. Le code PIN doit être composé de 4 chiffres (par exemple : 1234).\n\nAttention : ce code est valable pendant 5 minutes. Passé ce délai, vous devrez demander un nouveau code PIN.",
+        "message": "❌ **Code PIN invalide ou expiré**\n\nLe code saisi ne correspond pas à celui envoyé ou sa durée de validité a été dépassée.\n\n- **Vérification** : Assurez-vous d'avoir saisi le code à 6 chiffres reçu dans votre e-mail (ex: `123456`).\n- **Validité** : Ce code est strictement valable pendant **5 minutes**.\n\n*Si le délai est dépassé, veuillez recommencer la procédure pour recevoir un nouveau code.*",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        1248,
-        -240
+        -336,
+        1392
       ],
-      "id": "4f77424d-6902-4f05-9944-b1ac12767f2e",
+      "id": "4b9fd68d-b314-41d8-8a79-44aa2b2d7352",
       "name": "Error_Invalid_Authenfication_PIN1",
-      "webhookId": "e02f7a5a-0811-4002-b8ec-db54ec69a711"
-    },
-    {
-      "parameters": {
-        "operation": "sendAndWait",
-        "message": "✅ Votre code PIN a été validé avec succès.\n\nVous êtes maintenant connecté(e) à votre compte.\n\nVoici les commandes disponibles. Veuillez les saisir exactement telles qu'elles sont indiquées ci-dessous :\n\n• /newsletter : permet de modifier, démarrer ou arrêter votre abonnement à la newsletter.\n• /suppression : supprime définitivement votre compte.\n• /rgpd : permet d'accéder aux données personnelles que nous détenons à votre sujet et d'exercer vos droits prévus par le RGPD.",
-        "options": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.chat",
-      "typeVersion": 1.3,
-      "position": [
-        1440,
-        -544
-      ],
-      "id": "d00ca3c0-7ca8-4ba7-ac0b-b203603b4328",
-      "name": "Validate_Authentification",
       "webhookId": "e02f7a5a-0811-4002-b8ec-db54ec69a711"
     },
     {
       "parameters": {
         "rules": {
           "values": [
-            {
-              "conditions": {
-                "options": {
-                  "caseSensitive": true,
-                  "leftValue": "",
-                  "typeValidation": "strict",
-                  "version": 3
-                },
-                "conditions": [
-                  {
-                    "id": "629681d5-830b-4540-8d96-66c7579a9a7f",
-                    "leftValue": "={{ $json.chatInput.trim() }}",
-                    "rightValue": "/suppression",
-                    "operator": {
-                      "type": "string",
-                      "operation": "equals"
-                    }
-                  }
-                ],
-                "combinator": "and"
-              },
-              "renameOutput": true,
-              "outputKey": "hard_delete"
-            },
             {
               "conditions": {
                 "options": {
@@ -1102,6 +1062,30 @@
                 },
                 "conditions": [
                   {
+                    "id": "629681d5-830b-4540-8d96-66c7579a9a7f",
+                    "leftValue": "={{ $json.chatInput.trim() }}",
+                    "rightValue": "/suppression",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "hard_delete"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
                     "id": "7db6ecca-4a41-4e64-a122-d2bfd1b27650",
                     "leftValue": "={{ $json.chatInput.trim() }}",
                     "rightValue": "/rgpd",
@@ -1125,10 +1109,10 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.4,
       "position": [
-        1824,
-        -624
+        240,
+        1248
       ],
-      "id": "ae04eb62-e191-4c4d-a221-e115871fc766",
+      "id": "a9be03db-a938-474e-9864-6cb97e15863d",
       "name": "Request_Router1"
     },
     {
@@ -1139,27 +1123,27 @@
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        2096,
-        -432
+        352,
+        1424
       ],
-      "id": "0fbc1cd0-cc0e-4e9a-89b6-e0012573e78a",
+      "id": "d44cc689-0d0f-4e61-ba36-657f87693e4d",
       "name": "Error_Invalid_Command",
       "webhookId": "e02f7a5a-0811-4002-b8ec-db54ec69a711"
     },
     {
       "parameters": {
         "sendTo": "={{ $('Generate_Authentification_PIN1').first().json.email }}",
-        "subject": "Ton code de validation Persona",
-        "message": "=Bonjour,\n\nUne demande de suppression de votre compte a été effectuée. Afin de confirmer cette action, veuillez saisir le code de vérification ci-dessous :\n\n**{{ $('Generate_Delete_Pin1').item.json.pin }}**\n\nCe code est valable pendant 5 minutes. Passé ce délai, la demande sera automatiquement annulée.\n\nSi vous n’êtes pas à l’origine de cette demande, nous vous invitons à ignorer cet e-mail ou à contacter notre service d’assistance.\n",
+        "subject": "Ton code de suppression Persona",
+        "message": "=<div style=\"font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 500px; margin: 0 auto; padding: 30px; border: 1px solid #e0e0e0; border-radius: 10px; background-color: #ffffff; box-shadow: 0 4px 6px rgba(0,0,0,0.05);\">\n    \n    <h2 style=\"color: #1a1a1a; text-align: center; margin-bottom: 20px;\">Persona</h2>\n    \n    <p style=\"color: #4a4a4a; font-size: 16px; line-height: 1.5;\">Bonjour,</p>\n    \n    <p style=\"color: #4a4a4a; font-size: 16px; line-height: 1.5;\">Une demande de suppression de votre compte a été effectuée. Afin de confirmer cette action, veuillez saisir le code de vérification ci-dessous :</p>\n    \n    <div style=\"text-align: center; margin: 35px 0;\">\n        <span style=\"display: inline-block; font-size: 36px; font-weight: bold; color: #ffffff; background-color: #4F46E5; padding: 15px 35px; border-radius: 8px; letter-spacing: 6px;\">\n            {{ $('Generate_Delete_Pin1').item.json.pin }}\n        </span>\n    </div>\n    \n    <p style=\"color: #888888; font-size: 13px; text-align: center; margin-top: 30px; border-top: 1px solid #eeeeee; padding-top: 20px;\">\n        <em>Ce code est strictement personnel et expirera automatiquement dans 5 minutes.\nSi vous n’êtes pas à l’origine de cette demande, nous vous invitons à ignorer cet e-mail ou à contacter notre service d’assistance.\n</em>\n    </p>\n\n</div>",
         "options": {}
       },
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        2624,
-        -1440
+        1792,
+        1232
       ],
-      "id": "a40b84d3-0dc2-4d94-a3e5-8d56c5617d46",
+      "id": "0224df72-3e72-4739-bcbf-1699051442eb",
       "name": "Send_Delete_PIN1",
       "webhookId": "7ed2f9cb-e010-4eaf-b35c-cdbe0fa2dc93",
       "credentials": {
@@ -1176,7 +1160,7 @@
             {
               "id": "3e700672-522b-4d2c-a255-96c25fbba689",
               "name": "pin",
-              "value": "={{ Math.floor(1000 + Math.random() * 9000).toString() }}",
+              "value": "={{ Math.floor(100000 + Math.random() * 900000).toString() }}",
               "type": "string"
             },
             {
@@ -1193,41 +1177,41 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2448,
-        -1440
+        1600,
+        1232
       ],
-      "id": "971ea206-1bc5-42dd-9c6e-09b6935e9661",
+      "id": "1c95b3fd-e336-4a3f-897f-333ba8b1fe51",
       "name": "Generate_Delete_Pin1"
     },
     {
       "parameters": {
         "operation": "sendAndWait",
-        "message": "Afin de confirmer la suppression de votre compte, veuillez saisir le code de vérification qui vous a été envoyé par e-mail.\n\nCe code est valable pendant 5 minutes.\n\nSi vous n’êtes pas à l’origine de cette demande, vous pouvez ignorer ce message.",
-        "options": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.chat",
-      "typeVersion": 1.3,
-      "position": [
-        2832,
-        -1440
-      ],
-      "id": "beb77ff3-2491-4752-aefc-c03ed496b3b4",
-      "name": "Ask_For_Delete_Pin1",
-      "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
-    },
-    {
-      "parameters": {
-        "operation": "sendAndWait",
-        "message": "⚠️ ATTENTION : Vous vous apprêtez à supprimer définitivement et de manière irrécupérable toutes les données associées à votre compte conformément au RGPD.\n\nPour confirmer, veuillez répondre exactement par le mot \"validation\", pour annuler la demande tapez \"annuler\".",
+        "message": "**Confirmation de la suppression**\n\nAfin de finaliser la suppression définitive de votre compte, veuillez saisir le code de vérification à 6 chiffres envoyé à votre adresse e-mail.\n\n**Validité :** Ce code expire dans **5 minutes**.\n\n*Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer ce message en toute sécurité.*",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
         1952,
-        -1408
+        1232
       ],
-      "id": "f1cd7586-1039-4ddb-bea1-575b0c00912a",
+      "id": "ead02052-b05c-4a32-a501-4ca48f38e438",
+      "name": "Ask_For_Delete_Pin1",
+      "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "message": "⚠️ **ATTENTION : Suppression de compte**\n\nVous vous apprêtez à supprimer définitivement et de manière irrécupérable toutes les données associées à votre compte, conformément au **RGPD**. \n\nCette action est irréversible.\n\n- Pour confirmer, répondez exactement par le mot : `validation`\n- Pour annuler la demande, tapez : `annuler`",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        992,
+        1264
+      ],
+      "id": "8c5e4d10-1495-490d-b236-8ff3de8d9426",
       "name": "Ask_Delete_Confirmation1",
       "webhookId": "e02f7a5a-0811-4002-b8ec-db54ec69a711"
     },
@@ -1239,10 +1223,10 @@
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        2016,
-        -1184
+        1184,
+        1264
       ],
-      "id": "d64cc13d-5107-44d1-a5b1-75ecb54c05da",
+      "id": "bb22f9de-cab4-4728-bdf8-d50dabcb57d6",
       "name": "Error_Invalid_Delete_Validation1",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
@@ -1282,26 +1266,26 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        3040,
-        -1440
+        2128,
+        1232
       ],
-      "id": "bba258df-4285-4ebc-bafe-53e2c9e25f47",
+      "id": "8782ebf9-7ac0-4892-9222-b0dd14067cc6",
       "name": "Validate_Delete_Pin1",
       "alwaysOutputData": false,
       "onError": "continueRegularOutput"
     },
     {
       "parameters": {
-        "message": "Le code PIN saisi est incorrect ou périmé.\n\nVeuillez vérifier le code reçu par e-mail et réessayer. Le code PIN doit être composé de 4 chiffres (par exemple : 1234).\n\nAttention : ce code est valable pendant 5 minutes. Passé ce délai, vous devrez demander un nouveau code PIN.",
+        "message": "❌ **Code PIN invalide ou expiré**\n\nLe code saisi ne correspond pas à celui envoyé ou sa durée de validité a été dépassée.\n\n- **Vérification** : Assurez-vous d'avoir saisi le code à 6 chiffres reçu dans votre e-mail (ex: `123456`).\n- **Validité** : Ce code est strictement valable pendant **5 minutes**.\n\n*Si le délai est dépassé, veuillez recommencer la procédure pour recevoir un nouveau code.*",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        3152,
-        -1296
+        2304,
+        1248
       ],
-      "id": "1bf930d3-1363-4122-9824-4e0bbcfcc55e",
+      "id": "beb4c117-20ba-40dd-b527-641f1da3f4ea",
       "name": "Error_Invalid_Delete_PIN1",
       "webhookId": "e02f7a5a-0811-4002-b8ec-db54ec69a711"
     },
@@ -1314,10 +1298,10 @@
       "type": "n8n-nodes-base.mongoDb",
       "typeVersion": 1.3,
       "position": [
-        3296,
-        -1456
+        2464,
+        1216
       ],
-      "id": "4e5f1c21-0cdd-437a-9596-960fecd41893",
+      "id": "dd6676ca-e3da-4e03-9b55-18e0acdfb8ac",
       "name": "Delete documents1",
       "credentials": {
         "mongoDb": {
@@ -1328,16 +1312,16 @@
     },
     {
       "parameters": {
-        "message": "Conformément au RGPD, toutes vos données personnelles ont été définitivement effacées de nos serveurs. Nous vous souhaitons une bonne continuation",
+        "message": "✅ **Compte supprimé**\n\nConformément au **RGPD**, toutes vos données personnelles ont été définitivement effacées de nos serveurs.\n\nNous vous souhaitons une bonne continuation.",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        3520,
-        -1456
+        2640,
+        1216
       ],
-      "id": "b6b275c4-817b-4100-a68a-a24cbe4734b8",
+      "id": "7c0639d6-eb19-4b71-8184-5e6ae394d9c7",
       "name": "Deleted_Confirmation1",
       "webhookId": "e02f7a5a-0811-4002-b8ec-db54ec69a711"
     },
@@ -1402,41 +1386,25 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.4,
       "position": [
-        2160,
-        -1424
+        1376,
+        1248
       ],
-      "id": "5f54f6c8-cd4f-4c36-8582-ec7f93536599",
+      "id": "3ad5688b-dcb4-4752-bd37-ee09fcdf050f",
       "name": "Request_Router2"
     },
     {
       "parameters": {
         "operation": "sendAndWait",
-        "message": "Vous êtes bien connecté. \nVoici les commandes disponibles, veuillez les saisir exactement telles qu'elles sont indiquées ci-dessous :\n\n\"/newsletter\" : permet de modifier, démarrer ou arrêter votre abonnement à la newsletter.\n\"/suppression\" : supprime définitivement votre compte.\n\"/rgpd\" : permet d'accéder aux données personnelles que nous détenons à votre sujet et d'exercer vos droits prévus par le RGPD",
+        "message": "**Gestion de la newsletter**\n\nVeuillez saisir exactement l'une des commandes ci-dessous pour gérer votre abonnement :\n\n- `/reprendre` : Reprendre votre abonnement à la newsletter.\n- `/suspendre` : Pour vous désinscrire de la newsletter.\n- `/modifier` : Modifier vos centres d'intérêt ou vos préférences de réception.\n- `/retour` : Revenir au menu principal sans appliquer de modification.",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        1632,
-        -816
+        304,
+        736
       ],
-      "id": "aeff8b98-2a9b-4d98-b96d-ca87c40b598e",
-      "name": "Validate_Cancelation",
-      "webhookId": "e02f7a5a-0811-4002-b8ec-db54ec69a711"
-    },
-    {
-      "parameters": {
-        "operation": "sendAndWait",
-        "message": "Gestion de la newsletter.\n\nVeuillez saisir exactement l'une des commandes ci-dessous :\n\n\"/reprendre\" : permet de reprendre votre abonnement à la newsletter.\n\"/suspendre\" : permet de vous désinscrire de la newsletter.\n\"/modifier\" : permet de modifier vos centres d'intérêt.\n\"/retour\" : permet de revenir au menu principal sans modifier votre abonnement.",
-        "options": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.chat",
-      "typeVersion": 1.3,
-      "position": [
-        2128,
-        -864
-      ],
-      "id": "0b100ec6-1298-4fb7-a08c-7888e4530c9e",
+      "id": "c4b16a41-4720-4bd0-8269-10c7d1c60de9",
       "name": "Ask_Newsletter_Management",
       "webhookId": "e02f7a5a-0811-4002-b8ec-db54ec69a711"
     },
@@ -1551,10 +1519,10 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.4,
       "position": [
-        2320,
-        -944
+        464,
+        688
       ],
-      "id": "c45527c2-9ad5-4dbb-a110-91cec1a33368",
+      "id": "dda9c8ed-8d2e-4a81-97fd-8ba67da2a532",
       "name": "Request_Management_Newsletter"
     },
     {
@@ -1565,59 +1533,43 @@
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        2496,
-        -688
+        576,
+        944
       ],
-      "id": "df23b9e6-a2bf-49cc-a12c-899b734d6a91",
+      "id": "2d662d3b-c9b9-491f-819a-6ca1ddb7f5cd",
       "name": "Error_Invalid_Request",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
     {
       "parameters": {
-        "operation": "sendAndWait",
-        "message": "Vous êtes bien connecté. \nVoici les commandes disponibles, veuillez les saisir exactement telles qu'elles sont indiquées ci-dessous :\n\n\"/newsletter\" : permet de modifier, démarrer ou arrêter votre abonnement à la newsletter.\n\"/suppression\" : supprime définitivement votre compte.\n\"/rgpd\" : permet d'accéder aux données personnelles que nous détenons à votre sujet et d'exercer vos droits prévus par le RGPD",
-        "options": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.chat",
-      "typeVersion": 1.3,
-      "position": [
-        1424,
-        -816
-      ],
-      "id": "ad6e4133-8ea1-4b34-adf6-bcd86d2b9d48",
-      "name": "Validate_Cancelation1",
-      "webhookId": "e02f7a5a-0811-4002-b8ec-db54ec69a711"
-    },
-    {
-      "parameters": {
-        "content": "# COMPTE UTILISATEUR",
-        "height": 1824,
-        "width": 4352,
-        "color": "#4B4444"
+        "content": "# GESTION NEWSLETTER",
+        "height": 1104,
+        "width": 2560,
+        "color": "#516EC8"
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -80,
-        -1824
+        240,
+        80
       ],
-      "id": "1a0ce03a-5eb8-452c-8e91-45ae7b89aa89",
+      "id": "66c6d1ef-d02a-4747-a6ae-a78545c7c37f",
       "name": "Sticky Note"
     },
     {
       "parameters": {
         "content": "# SECURITE & REDIRECTION UTILISATEUR",
-        "height": 592,
+        "height": 608,
         "width": 1632,
-        "color": 5
+        "color": 7
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -1248,
-        0
+        -2832,
+        1616
       ],
-      "id": "4262940d-c488-4450-a2a8-63dd9eba4339",
+      "id": "59b160ae-1712-48c5-a5a2-21c60faa331a",
       "name": "Sticky Note1"
     },
     {
@@ -1630,10 +1582,10 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        800,
-        -32
+        -784,
+        1616
       ],
-      "id": "0fe789c9-dd15-4a01-be76-63b1b88dfb5c",
+      "id": "a53b7b70-3838-44ba-836e-4516a5fc95f2",
       "name": "Sticky Note2"
     },
     {
@@ -1722,25 +1674,25 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.4,
       "position": [
-        2880,
-        -736
+        1120,
+        800
       ],
-      "id": "7a3262b9-f527-4207-9a63-014e4d6f1d39",
+      "id": "48929fbb-50ce-48ce-be2a-f8015191554a",
       "name": "Request_Router3"
     },
     {
       "parameters": {
         "operation": "sendAndWait",
-        "message": "À quelle heure souhaitez-vous recevoir votre newsletter ?\nVeuillez indiquer une heure au format HH:MM (par exemple : 08:30 ou 18:00).",
+        "message": "**À quelle heure souhaitez-vous recevoir votre newsletter ?**\n\nVeuillez indiquer votre créneau idéal au format **HH:MM** *(par exemple : `08:30` ou `18:00`)*.",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        3216,
-        -864
+        1552,
+        768
       ],
-      "id": "6a84373e-b128-4bd9-8082-6cbfb0b1ba2c",
+      "id": "996f5934-9222-427d-890f-87a34ba217a0",
       "name": "Ask_Newsletter_Time1",
       "webhookId": "e02f7a5a-0811-4002-b8ec-db54ec69a711"
     },
@@ -1771,26 +1723,26 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        3408,
-        -864
+        1744,
+        768
       ],
-      "id": "0bb5d040-ecc5-4696-8065-8f2b865b5aae",
+      "id": "9e831c2d-1b57-4359-88fa-f1c2e45b5b09",
       "name": "Validate_Newsletter_Time_Answer1",
       "alwaysOutputData": false,
       "onError": "continueRegularOutput"
     },
     {
       "parameters": {
-        "message": "Le format d'heure est incorrect.\nVeuillez indiquer une heure au format HH:MM (par exemple : 08:30 ou 18:00).",
+        "message": "Le format d'heure est incorrect.",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        4048,
-        -880
+        2528,
+        784
       ],
-      "id": "2c362f8c-d9dc-4625-b08a-0d0e21119588",
+      "id": "2886437a-f2bf-4838-8f5c-4850a520027f",
       "name": "Error_Invalid_Newsletter_Time1",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
@@ -1805,10 +1757,10 @@
       "type": "n8n-nodes-base.mongoDb",
       "typeVersion": 1.3,
       "position": [
-        3760,
-        -880
+        2112,
+        752
       ],
-      "id": "25f2b5df-4f0d-462b-a7c9-9ca8f8849726",
+      "id": "4f54f144-4b3a-41eb-b005-75aaefd1989a",
       "name": "DB_Update_Frequency",
       "credentials": {
         "mongoDb": {
@@ -1820,16 +1772,16 @@
     {
       "parameters": {
         "operation": "sendAndWait",
-        "message": "Que souhaitez-vous modifier concernant votre newsletter ?\n\nVeuillez saisir exactement l'une des commandes ci-dessous :\n\n\"/heure\" : permet de modifier l'heure de réception de votre newsletter.\n\"/intérêt\" : permet de modifier les centres d'intérêts\n\"/annuler\" : permet d'annuler cette modification et de revenir au menu de gestion de la newsletter.",
+        "message": "⚙️ **Modification de vos préférences**\n\nQue souhaitez-vous modifier concernant votre newsletter ? Veuillez saisir l'une des commandes suivantes :\n\n- `/heure` : Modifier l'heure de réception.\n- `/intérêt` : Modifier vos centres d'intérêt.\n- `/annuler` : Annuler et revenir au menu de gestion.",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        2704,
-        -704
+        928,
+        832
       ],
-      "id": "64958dfa-8222-44ba-a05e-4cf646951b98",
+      "id": "329c73f6-544a-43f8-8611-bef112f31e65",
       "name": "Menu_Update_Newsletter",
       "webhookId": "e02f7a5a-0811-4002-b8ec-db54ec69a711"
     },
@@ -1841,10 +1793,10 @@
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        2992,
-        -448
+        1232,
+        992
       ],
-      "id": "42a6d347-1374-4d90-a965-d7ba8d713cd0",
+      "id": "37d4ef59-3a74-429b-91b5-6660b9261c89",
       "name": "Error_Invalid_Request1",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
@@ -1875,10 +1827,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        3408,
-        -720
+        1744,
+        976
       ],
-      "id": "5e4f459a-d479-432d-8c88-46c556767091",
+      "id": "14c127c4-0c65-45c7-80df-7dffe9257025",
       "name": "Validate_Interests_Answer2",
       "alwaysOutputData": false,
       "onError": "continueRegularOutput"
@@ -1894,10 +1846,10 @@
       "type": "n8n-nodes-base.mongoDb",
       "typeVersion": 1.3,
       "position": [
-        3744,
-        -736
+        2144,
+        960
       ],
-      "id": "0553cb1f-f1a1-4548-a09e-5e746be31852",
+      "id": "79317cc3-4a38-45c2-96ab-5403a655860a",
       "name": "DB_Update_Interests",
       "credentials": {
         "mongoDb": {
@@ -1914,56 +1866,56 @@
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        3936,
-        -736
+        2336,
+        960
       ],
-      "id": "4e66e4ff-2922-4d61-8c16-27d4fd90fc3e",
+      "id": "f2a54a74-273e-4bb6-aad1-5eb04c9a10c9",
       "name": "Interests_Update_Confirmation",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
     {
       "parameters": {
-        "message": "L'heure d'envoi a bien été modifié.",
+        "message": "L'heure d'envoi a bien été modifiée.",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        3920,
-        -880
+        2304,
+        752
       ],
-      "id": "beac8305-24bc-4d61-8da8-0a78bc3968bf",
+      "id": "14d8059d-b255-4010-bc67-20499a1d1b4f",
       "name": "Time_Update_Confirmation",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
     {
       "parameters": {
-        "message": "Le format est incorrect, veuillez renseigner vos centres d'intêrets comme ceci: \"développement web\", \"intelligence artificielle\", \"jeux vidéo\" ou \"cuisine\".",
+        "message": "Le format est incorrect.",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        4064,
-        -736
+        2544,
+        992
       ],
-      "id": "7591ef0e-f5f7-41e6-a0fe-0e9062a29499",
+      "id": "beb1f408-cb16-4f27-8ec7-e49b0a090c29",
       "name": "Error_Invalid_Newsletter_Interests",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
     {
       "parameters": {
         "operation": "sendAndWait",
-        "message": "Quels sont vos centres d’intérêt ?\nVeuillez indiquer chacun de vos centres d’intérêt entre guillemets ou apostrophes.\n\nExemple : J’aime : \"développement web\", \"jeux vidéo\".",
+        "message": "**Quels sont vos centres d'intérêt ?**\n\nVeuillez indiquer chacun de vos centres d'intérêt entre guillemets ou apostrophes.\n\n*Exemple :* > J'aime : `\"développement web\"`, `\"jeux vidéo\"`",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        3200,
-        -720
+        1552,
+        976
       ],
-      "id": "1becbb24-172c-4094-ad3b-ba8fae2aeb33",
+      "id": "c472af19-9abc-49b8-bc1d-9f5afd499dff",
       "name": "Ask_Newsletter_Interests",
       "webhookId": "e02f7a5a-0811-4002-b8ec-db54ec69a711"
     },
@@ -2028,25 +1980,25 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.4,
       "position": [
-        2544,
-        -1184
+        848,
+        192
       ],
-      "id": "c51fee75-e5ef-4f47-a75b-8f9b323ba828",
+      "id": "4fb87a89-a45a-4203-aab2-7bdaace4359b",
       "name": "Request_Router4"
     },
     {
       "parameters": {
         "operation": "sendAndWait",
-        "message": "Gestion du statut de la newsletter.\n\nVeuillez confirmer la reprise de votre abonnement à la newsletter ou revenir au menu précédent en saisissant exactement l'une des commandes ci-dessous :\n\n\"/reprendre\" : permet de reprendre votre abonnement à la newsletter.\n\"/retour\" : permet de revenir au menu précédent sans modifier votre abonnement.",
+        "message": "**Reprise de la newsletter**\n\nVeuillez confirmer la réactivation de votre abonnement ou revenir en arrière en saisissant exactement l'une des commandes ci-dessous :\n\n- `/reprendre` : Confirmer la reprise de votre abonnement à la newsletter.\n- `/retour` : Revenir au menu précédent sans modifier votre abonnement.",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        2400,
-        -1168
+        688,
+        208
       ],
-      "id": "df948a5a-f17c-4bf6-8dcb-c77e0c2a3fe0",
+      "id": "8dea93ae-904b-4db3-be39-d5b7484a2bc1",
       "name": "Ask_Newsletter_Activated",
       "webhookId": "e02f7a5a-0811-4002-b8ec-db54ec69a711"
     },
@@ -2058,10 +2010,10 @@
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        3024,
-        -1168
+        1504,
+        176
       ],
-      "id": "142e5df9-1bf6-4ad1-95d1-d8596affc425",
+      "id": "875f8ff1-16f8-4b02-9448-4a306d942e7f",
       "name": "Newsletter_Activated_Confirmation",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
@@ -2073,26 +2025,26 @@
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        3136,
-        -1168
+        960,
+        336
       ],
-      "id": "f52f0f24-246e-4833-89d3-862affeea54d",
+      "id": "281cc257-48bc-4d45-9981-36e9b5725379",
       "name": "Error_Invalid_Request2",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
     {
       "parameters": {
         "operation": "sendAndWait",
-        "message": "Gestion du statut de la newsletter.\n\nVeuillez confirmer la suspension de votre abonnement à la newsletter ou revenir au menu précédent en saisissant exactement l'une des commandes ci-dessous :\n\n\"validation\" : permet de suspendre votre abonnement à la newsletter.\n\"/retour\" : permet de revenir au menu précédent sans modifier votre abonnement.",
+        "message": "**Suspension de la newsletter**\n\nVeuillez confirmer la suspension de votre abonnement ou revenir en arrière en saisissant l'une des commandes ci-dessous :\n\n- `validation` : Confirmer la suspension de votre abonnement.\n- `/retour` : Annuler et revenir au menu précédent sans modification.",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        2608,
-        -992
+        688,
+        496
       ],
-      "id": "09692e7c-7d17-4705-b4c5-1cb3234a8bcf",
+      "id": "0d0511ca-45f7-48d3-a507-02d1488a2393",
       "name": "Ask_Newsletter_Desactivated",
       "webhookId": "e02f7a5a-0811-4002-b8ec-db54ec69a711"
     },
@@ -2157,10 +2109,10 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.4,
       "position": [
-        2816,
-        -1008
+        848,
+        480
       ],
-      "id": "f0c6a50e-c2fb-4784-a5f9-bdf6f19bb26a",
+      "id": "78c6b24c-e0ce-453b-9632-0b1b7569bbf9",
       "name": "Request_Router5"
     },
     {
@@ -2171,10 +2123,10 @@
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        3504,
-        -1264
+        960,
+        592
       ],
-      "id": "cbadd82a-4634-4998-853e-2ac535db7ea9",
+      "id": "a7d3a8fe-c6b9-43a4-ab48-d0fde7026ba0",
       "name": "Error_Invalid_Request3",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
@@ -2201,10 +2153,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        3008,
-        -1024
+        1136,
+        464
       ],
-      "id": "78d9affc-8585-442c-b456-edeb8fc4f9c6",
+      "id": "4da47a8c-03df-4e58-8a89-6ce95bc31e85",
       "name": "Format_Newsletter_Status"
     },
     {
@@ -2230,10 +2182,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        3584,
-        -880
+        1920,
+        752
       ],
-      "id": "b5859dff-c3fd-485e-ad03-d2b8f6b8f526",
+      "id": "d4492e21-65bb-4a07-a51a-3864d8bf8b15",
       "name": "Format_Newsletter_Frequency"
     },
     {
@@ -2259,39 +2211,39 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        3584,
-        -736
+        1984,
+        960
       ],
-      "id": "b9d35d9b-9069-442d-b6b6-419035dfe426",
+      "id": "de809e45-a35f-4720-b831-140d459d6d06",
       "name": "Format_Newsletter_Interests"
     },
     {
       "parameters": {
-        "message": "Bienvenue !\n\nJe peux vous accompagner dans la gestion de votre compte et répondre à vos questions.\n\n\n\nCommandes disponibles\n\n/inscription : créer un nouveau compte.\n\n/connexion : accéder à votre compte existant.\n\n/aide : afficher cette liste de commandes ou obtenir de l'aide.\n\n\n\nVous pouvez simplement écrire votre demande en français, par exemple :\n\n« Je souhaite m'inscrire »\n\n« Je veux me connecter »\n\n« Aide »",
+        "message": "Bienvenue sur Persona !\n\nPour commencer veuillez indiquer votre demande via les **commandes disponibles** :\n\n`/inscription` : créer un nouveau compte.\n\n`/connexion` : accéder à votre compte existant.\n\n`/aide` : afficher cette liste de commandes.\n\nVous pouvez simplement écrire votre demande en français, par exemple :\n\n« Je souhaite m'inscrire »\n« Je veux me connecter »\n« Aide »",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        176,
-        368
+        -1408,
+        2000
       ],
-      "id": "a31e354c-decc-4813-aac3-1c1bd88677df",
+      "id": "8b397715-1d91-4e65-82a4-0277b6408bf5",
       "name": "Help_Message",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
     {
       "parameters": {
-        "message": "Votre demande n'a pas été compris. Veuillez réessayer :\n\nCommandes disponibles\n\n/inscription : créer un nouveau compte.\n\n/connexion : accéder à votre compte existant.\n\n/aide : afficher cette liste de commandes ou obtenir de l'aide.\n\n\nVous pouvez simplement écrire votre demande en français, par exemple :\n\n« Je souhaite m'inscrire »\n\n« Je veux me connecter »\n\n\n« Aide »",
+        "message": "Votre demande n'a pas été compris. Veuillez réessayer via les **commandes disponibles** :\n\n`/inscription` : créer un nouveau compte.\n\n`/connexion` : accéder à votre compte existant.\n\n`/aide` : afficher cette liste de commandes.\n\nVous pouvez simplement écrire votre demande en français, par exemple :\n\n« Je souhaite m'inscrire »\n« Je veux me connecter »\n« Aide »",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        -16,
-        432
+        -1600,
+        2064
       ],
-      "id": "eb298546-6da8-4af8-afeb-41870af74eea",
+      "id": "f3cbe72e-6d5e-47bf-876c-637b0fe68325",
       "name": "Error_Invalid_Email_1",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
@@ -2306,10 +2258,10 @@
       "type": "n8n-nodes-base.mongoDb",
       "typeVersion": 1.3,
       "position": [
-        3152,
-        -1024
+        1328,
+        464
       ],
-      "id": "ccc7fe37-2f98-42d5-a546-03b9706464f5",
+      "id": "53867745-e2b6-468e-a169-cda041cfa70d",
       "name": "DB_Update_Newsletter_Status_Disabled",
       "credentials": {
         "mongoDb": {
@@ -2320,16 +2272,16 @@
     },
     {
       "parameters": {
-        "message": "La reprise de votre abonnement de la newsletter a bien été enregistré.",
+        "message": "La suspension de votre abonnement à la newsletter a bien été enregistrée.",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        3280,
-        -1024
+        1536,
+        464
       ],
-      "id": "8b5bb217-0350-43c5-bb9f-ebdc5f602f18",
+      "id": "e29bc03e-abfa-4476-844c-a77153a8e28b",
       "name": "Newsletter_Disabled_Confirmation1",
       "webhookId": "35fd0aa6-8f5c-45f0-9b3c-38da95421d8a"
     },
@@ -2356,10 +2308,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2736,
-        -1168
+        1056,
+        176
       ],
-      "id": "74957122-ba37-4625-9715-dff59f69fdcd",
+      "id": "4b583506-cd40-46eb-a3b1-7050938aa653",
       "name": "Format_Newsletter_Status_Activated"
     },
     {
@@ -2373,10 +2325,10 @@
       "type": "n8n-nodes-base.mongoDb",
       "typeVersion": 1.3,
       "position": [
-        2896,
-        -1168
+        1280,
+        176
       ],
-      "id": "182e6f00-4073-40cd-95da-fa7f42e2935c",
+      "id": "40739302-81cc-47c4-b842-bb77c03c7bec",
       "name": "DB_Update_Newsletter_Status_Activated",
       "credentials": {
         "mongoDb": {
@@ -2394,10 +2346,10 @@
       "type": "n8n-nodes-base.mongoDb",
       "typeVersion": 1.3,
       "position": [
-        2128,
-        -576
+        496,
+        1296
       ],
-      "id": "18a60040-1353-4998-aa73-bba4b5d960b2",
+      "id": "2dad395e-ddfe-4dad-8d30-9f10d4afd38a",
       "name": "DB_Get_UserData_RGPD",
       "credentials": {
         "mongoDb": {
@@ -2414,12 +2366,138 @@
       "type": "@n8n/n8n-nodes-langchain.chat",
       "typeVersion": 1.3,
       "position": [
-        2320,
-        -576
+        688,
+        1296
       ],
-      "id": "76edc6f7-b9c3-43ef-8b07-de04290a2187",
+      "id": "8df7d14f-2c2e-4574-a216-3fa7c92ccb02",
       "name": "Message_RGPD_Report",
       "webhookId": "b3d370db-7ded-452a-8411-9b249532b10d"
+    },
+    {
+      "parameters": {
+        "content": "# CONNEXION",
+        "height": 544,
+        "width": 1648,
+        "color": "#59546D"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1648,
+        1072
+      ],
+      "id": "bb541d30-e345-4acb-9ace-dcfe053d76b5",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "# GESTION DU COMPTE",
+        "height": 1616,
+        "width": 2832,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f5823413-e903-4997-bfa1-3c25f439a983",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "message": "**Menu des commandes disponibles**\n\nPour interagir avec votre compte, veuillez utiliser les commandes suivantes :\n\n- `/newsletter` : Gérer votre abonnement (démarrer, modifier ou arrêter).\n- `/suppression` : Supprimer définitivement votre compte.\n- `/rgpd` : Consulter vos données personnelles.\n\n*Veuillez saisir la commande exactement telle qu'indiquée ci-dessus.*",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        64,
+        1280
+      ],
+      "id": "6e25e038-85a8-4597-830a-61f016b561c8",
+      "name": "Account_Management",
+      "webhookId": "e02f7a5a-0811-4002-b8ec-db54ec69a711"
+    },
+    {
+      "parameters": {
+        "message": "✅ Votre code PIN a été validé avec succès.\n\nVous êtes maintenant connecté(e) à votre compte.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        -144,
+        1280
+      ],
+      "id": "7711a117-4667-4c42-97b0-ac36f25bcbfc",
+      "name": "Validate_Authentification",
+      "webhookId": "afe0fc9d-c9d5-4f5e-b769-53bfed8b4b4c"
+    },
+    {
+      "parameters": {
+        "message": "Demande annulée, retour au menu Gestion du compte.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        64,
+        1040
+      ],
+      "id": "496b6747-9624-455f-a888-e13343589853",
+      "name": "Back",
+      "webhookId": "afe0fc9d-c9d5-4f5e-b769-53bfed8b4b4c"
+    },
+    {
+      "parameters": {
+        "content": "# SUSPENDRE/REPRENDRE",
+        "height": 640,
+        "width": 1120,
+        "color": "#593636"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        624,
+        96
+      ],
+      "id": "a2939b04-e199-4779-a9b1-7d465850cf55",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "# SUPRESSION DEFINITIVE",
+        "height": 288,
+        "width": 1968,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        848,
+        1200
+      ],
+      "id": "32938916-8dc2-45af-a19e-b5b2da36b435",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "# MODIFICATION INTERETS/HEURE",
+        "height": 416,
+        "width": 2000,
+        "color": "#30384F"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        768,
+        752
+      ],
+      "id": "edb649f9-7225-4eb1-866a-1c60a57d39df",
+      "name": "Sticky Note7"
     }
   ],
   "pinData": {},
@@ -2900,29 +2978,18 @@
         ]
       ]
     },
-    "Validate_Authentification": {
-      "main": [
-        [
-          {
-            "node": "Request_Router1",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Request_Router1": {
       "main": [
         [
           {
-            "node": "Ask_Delete_Confirmation1",
+            "node": "Ask_Newsletter_Management",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Ask_Newsletter_Management",
+            "node": "Ask_Delete_Confirmation1",
             "type": "main",
             "index": 0
           }
@@ -2947,7 +3014,7 @@
       "main": [
         [
           {
-            "node": "Validate_Authentification",
+            "node": "Account_Management",
             "type": "main",
             "index": 0
           }
@@ -3060,7 +3127,7 @@
         ],
         [
           {
-            "node": "Validate_Cancelation",
+            "node": "Back",
             "type": "main",
             "index": 0
           }
@@ -3068,17 +3135,6 @@
         [
           {
             "node": "Error_Invalid_Delete_Validation1",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Validate_Cancelation": {
-      "main": [
-        [
-          {
-            "node": "Request_Router1",
             "type": "main",
             "index": 0
           }
@@ -3121,7 +3177,7 @@
         ],
         [
           {
-            "node": "Validate_Cancelation1",
+            "node": "Back",
             "type": "main",
             "index": 0
           }
@@ -3146,17 +3202,6 @@
         ]
       ]
     },
-    "Validate_Cancelation1": {
-      "main": [
-        [
-          {
-            "node": "Request_Router1",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Request_Router3": {
       "main": [
         [
@@ -3175,7 +3220,7 @@
         ],
         [
           {
-            "node": "Validate_Cancelation",
+            "node": "Ask_Newsletter_Management",
             "type": "main",
             "index": 0
           }
@@ -3473,21 +3518,6 @@
         ]
       ]
     },
-    "Send_Register_Confirmation": {
-      "main": [
-        []
-      ]
-    },
-    "Help_Message": {
-      "main": [
-        []
-      ]
-    },
-    "Error_Invalid_Email_1": {
-      "main": [
-        []
-      ]
-    },
     "DB_Update_Newsletter_Status_Disabled": {
       "main": [
         [
@@ -3547,7 +3577,40 @@
       "main": [
         [
           {
-            "node": "Validate_Cancelation",
+            "node": "Account_Management",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Account_Management": {
+      "main": [
+        [
+          {
+            "node": "Request_Router1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate_Authentification": {
+      "main": [
+        [
+          {
+            "node": "Account_Management",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Back": {
+      "main": [
+        [
+          {
+            "node": "Account_Management",
             "type": "main",
             "index": 0
           }
@@ -3563,7 +3626,7 @@
     "timeSavedMode": "fixed",
     "callerPolicy": "any"
   },
-  "versionId": "a2ad1220-6968-44b0-aa88-737ddd75323e",
+  "versionId": "38738c30-396a-4ae1-b0a7-5fad71be4514",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "5782b29b9095bc9dcc39125fd988211a17bb6028f810285e1f027e3460567422"
